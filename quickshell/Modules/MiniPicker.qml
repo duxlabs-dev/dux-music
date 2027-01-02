@@ -203,7 +203,6 @@ FocusScope {
                     id: nameField
                     width: parent.width
                     visible: root.naming
-                    outlined: true
                     leftIconName: "add"
                     labelText: I18n.tr("Name", "a name: field label, sort key")
                     onAccepted: root.create()

@@ -111,7 +111,6 @@ DListItem {
     isSelected: selected
     // stays highlighted while its menu is open
     isHovered: hovered || menu.opened
-    pressCancelled: dragHandler.active || gripDrag.active
     Accessible.name: Phrases.named(track?.title ?? "", track?.artist ?? "")
     Accessible.description: blocked ? I18n.tr("Blocked", "state of a blocked song") : ""
     onClicked: {

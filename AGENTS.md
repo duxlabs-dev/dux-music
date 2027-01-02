@@ -92,7 +92,7 @@ Durations are `Theme.expressiveDurations.*` (`DC.Style` inside `Widgets/`), neve
 
 - **Lists** use `Widgets/DListMotion.qml`. Adds are never staggered; a first build staggers by `listStaggerStep` up to `listStaggerMax`.
 - **Menus** grow from their anchor's edge (or the pointer) as one piece and leave by fading. Rows never move on their own.
-- **Press** goes through `DPressFeedback`, never a `scale` on a control with text or icons (it blurs at fractional scales). Buttons morph their corners, rows and tiles draw their surface in, FABs, chips and navigation entries show the state layer only (`depth: 0`). Hover never scales.
+- **Press** goes through `DPressFeedback`, never a `scale` on a control with text or icons (it blurs at fractional scales). Buttons and rows morph their corners, tiles, FABs, chips and navigation entries show the state layer only. Hover never scales.
 - **Text** that changes with the track slides through `TextSlide`. Pages settle from `pageBackScale` on Back and Forward, else from `pageEnterScale`.
 - **No new `SpringMotion`** where a `Behavior` with a token works.
 - Every animation is off when `Theme.animationsEnabled` is false (`DC.Style.reduceMotion` or speed None in `Widgets/`) and lands on its end state.

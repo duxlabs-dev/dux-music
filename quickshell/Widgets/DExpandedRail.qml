@@ -155,7 +155,6 @@ FocusScope {
 
                     DPressFeedback {
                         control: destination
-                        depth: 0
                     }
 
                     // the indicator collapsed, the whole destination expanded; a press shows the state layer only

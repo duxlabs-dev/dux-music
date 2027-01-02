@@ -225,7 +225,6 @@ Column {
 
             DTextField {
                 width: parent.width
-                outlined: true
                 labelText: root.searching ? I18n.tr("Searching", "a search is running") : I18n.tr("Search by title or artist", "import: field that looks for another match of a song")
                 // not disabled, which would drop the focus
                 readOnly: root.searching

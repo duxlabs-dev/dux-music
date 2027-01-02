@@ -100,8 +100,7 @@ StyledButton {
     }
 
     StateLayer {
-        anchors.margins: feedback.inset
-        anchors.topMargin: root.stackGap + feedback.inset
+        anchors.topMargin: root.stackGap
         control: root
         stateColor: root.playing ? Theme.onPrimaryContainer : Theme.onSurface
         // stays highlighted while its menu is open
@@ -109,7 +108,6 @@ StyledButton {
     }
 
     DPressFeedback {
-        id: feedback
         control: root
     }
 
@@ -139,7 +137,6 @@ StyledButton {
         tracks: root.kind === "track" && root.item ? [root.item] : []
     }
 
-    // the overlays sit on the art's resting box, so they stay put while a press draws the art in
     Item {
         x: PlayerMetrics.tileInset
         y: PlayerMetrics.tileInset + PlayerMetrics.tileStackRoom
@@ -149,7 +146,6 @@ StyledButton {
         MediaArt {
             id: art
             anchors.fill: parent
-            anchors.margins: feedback.inset
             stack: "top"
             kind: root.kind
             item: root.item

@@ -31,7 +31,6 @@ SettingsRow {
         DTextField {
             id: input
             width: parent.width
-            outlined: true
             maximumLength: 256
             onTextEdited: {
                 if (text !== root.template)

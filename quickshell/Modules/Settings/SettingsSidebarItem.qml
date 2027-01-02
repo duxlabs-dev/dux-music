@@ -92,7 +92,6 @@ Rectangle {
 
     DPressFeedback {
         control: root
-        depth: 0
         rippleColor: Theme.surfaceText
     }
 

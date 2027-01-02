@@ -477,18 +477,15 @@ Item {
         Accessible.name: text
 
         StateLayer {
-            anchors.margins: feedback.inset
-            anchors.topMargin: PlayerMetrics.tileStackRoom + feedback.inset
+            anchors.topMargin: PlayerMetrics.tileStackRoom
             control: tile
             stateColor: Theme.onSurface
         }
 
         DPressFeedback {
-            id: feedback
             control: tile
         }
 
-        // the icon sits on the plate's resting box, so it stays put while a press draws the plate in
         Item {
             x: PlayerMetrics.tileInset
             y: x + PlayerMetrics.tileStackRoom
@@ -497,7 +494,6 @@ Item {
 
             Rectangle {
                 anchors.fill: parent
-                anchors.margins: feedback.inset
                 radius: Theme.cornerRadiusL
                 color: tile.pair?.container ?? Theme.secondaryContainer
             }

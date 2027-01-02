@@ -314,7 +314,6 @@ Column {
             id: headerName
             objectName: "newHeaderName"
             width: parent.width
-            outlined: true
             labelText: I18n.tr("Header name", "add server dialog field: name of an extra request header")
             leftIconName: "data_object"
             onTextChanged: root.connectionEdited()
@@ -324,7 +323,6 @@ Column {
             id: headerValue
             objectName: "newHeaderValue"
             width: parent.width
-            outlined: true
             labelText: I18n.tr("Header value", "add server dialog field: value of an extra request header")
             supportingText: I18n.tr("Stored in the system keyring.", "where a secret is kept")
             echoMode: TextInput.Password
@@ -368,7 +366,6 @@ Column {
     DTextField {
         id: urlField
         width: parent.width
-        outlined: true
         labelText: I18n.tr("Server address", "add server dialog field")
         placeholderText: I18n.tr("https://music.example.net", "example server address in the add server dialog")
         leftIconName: "dns"
@@ -434,7 +431,6 @@ Column {
             id: certificateField
             objectName: "newCertificateFile"
             width: parent.width
-            outlined: true
             labelText: I18n.tr("Client certificate (.p12 or .pfx)", "add server dialog field: a certificate file")
             leftIconName: "badge"
             onTextChanged: root.connectionEdited()
@@ -452,7 +448,6 @@ Column {
             objectName: "newCertificatePassword"
             visible: certificateField.text !== ""
             width: parent.width
-            outlined: true
             labelText: I18n.tr("Certificate password", "add server dialog field")
             supportingText: I18n.tr("Stored in the system keyring.", "where a secret is kept")
             echoMode: TextInput.Password
@@ -583,7 +578,6 @@ Column {
         id: userField
         visible: root.passwordForm
         width: parent.width
-        outlined: true
         labelText: I18n.tr("User name", "add server dialog field")
         leftIconName: "person"
         onTextChanged: {
@@ -596,7 +590,6 @@ Column {
         id: passwordField
         visible: root.passwordForm
         width: parent.width
-        outlined: true
         labelText: I18n.tr("Password", "add server dialog field")
         supportingText: root.editing ? noPassword.checked ? "" : I18n.tr("Leave empty to keep the saved password. Stored in the system keyring.", "edit server dialog password hint") : I18n.tr("Leave empty if the account has none. Stored in the system keyring.", "add server dialog password hint")
         enabled: !noPassword.checked

@@ -45,15 +45,13 @@ StyledButton {
     }
 
     StateLayer {
-        anchors.margins: feedback.inset
-        anchors.topMargin: root.topInset + feedback.inset
+        anchors.topMargin: root.topInset
         control: root
         stateColor: Theme.onSurface
         hovered: root.hovered || menu.opened || drop.containsDrag
     }
 
     DPressFeedback {
-        id: feedback
         control: root
     }
 
@@ -74,9 +72,9 @@ StyledButton {
 
     Grid {
         id: mosaic
-        x: root.row ? (I18n.isRtl ? root.width - width - Theme.spacingL : Theme.spacingL) : PlayerMetrics.tileInset + feedback.inset
-        y: root.row ? (root.height - height) / 2 : PlayerMetrics.tileInset + PlayerMetrics.tileStackRoom + feedback.inset
-        width: root.row ? root.artSize : root.artSize - feedback.inset * 2
+        x: root.row ? (I18n.isRtl ? root.width - width - Theme.spacingL : Theme.spacingL) : PlayerMetrics.tileInset
+        y: root.row ? (root.height - height) / 2 : PlayerMetrics.tileInset + PlayerMetrics.tileStackRoom
+        width: root.artSize
         height: width
         columns: 2
         spacing: Theme.spacingXXS

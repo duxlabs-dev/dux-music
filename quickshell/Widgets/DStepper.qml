@@ -127,7 +127,6 @@ Item {
 
                         DPressFeedback {
                             control: dot
-                            depth: 0
                         }
 
                         FocusRing {

@@ -72,7 +72,6 @@ WindowDialog {
         id: first
         objectName: "connectionFirst"
         width: parent.width
-        outlined: true
         labelText: root.mode === "address" ? I18n.tr("Server address", "add server dialog field") : root.mode === "certificate" ? I18n.tr("File (.p12 or .pfx)", "client certificate file field") : I18n.tr("Name", "a name: field label, sort key")
         onAccepted: root.mode === "address" ? root.save() : second.forceActiveFocus()
     }
@@ -90,7 +89,6 @@ WindowDialog {
         objectName: "connectionSecond"
         visible: root.mode !== "address"
         width: parent.width
-        outlined: true
         labelText: root.mode === "certificate" ? I18n.tr("Password", "add server dialog field") : I18n.tr("Value", "request header value field")
         supportingText: I18n.tr("Stored in the system keyring.", "where a secret is kept")
         echoMode: TextInput.Password

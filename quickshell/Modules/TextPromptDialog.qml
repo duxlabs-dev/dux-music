@@ -37,7 +37,6 @@ WindowDialog {
     DTextField {
         id: field
         width: parent.width
-        outlined: true
         labelText: root.label
         onAccepted: root.finish()
     }

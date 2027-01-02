@@ -653,7 +653,7 @@ Column {
         readOnly: root.busy
         inputMethodHints: Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
         showPasteButton: true
-        pasteTooltip: I18n.tr("Paste", "button that fills a field from the clipboard")
+        pasteAccessibleName: I18n.tr("Paste", "button that fills a field from the clipboard")
         onAccepted: root.importPasted()
         onPasteClicked: {
             text = (Quickshell.clipboardText ?? "").trim();

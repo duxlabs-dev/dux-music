@@ -764,40 +764,31 @@ leg_shelf() {
 }
 
 # held ID X Y ACTED [WINDOW]: while held nothing at X Y is scaled (that blurs text at fractional display scales); a button
-# morphs its corners, a row or tile draws its surface in, a FAB or navigation entry shows the state layer only. After
-# the release ACTED succeeds once
+# or row morphs its corners, a tile, FAB or navigation entry shows the state layer only. After the release ACTED
+# succeeds once
 held() {
-    local scale inset radius rest_radius after
+    local scale radius rest_radius
     hover "$2" "$3" "${5:-main}"
-    read -r _ rest_radius < <(ask pressAt "$2" "$3" "${5:-main}")
+    rest_radius=$(ask pressAt "$2" "$3" "${5:-main}")
     pointer d
     sleep 0.35
     cap "held-$1" "${5:-}"
     scale=$(ask scaleAt "$2" "$3" "${5:-main}")
-    read -r inset radius < <(ask pressAt "$2" "$3" "${5:-main}")
+    radius=$(ask pressAt "$2" "$3" "${5:-main}")
     pointer u
-    # the release springs back on a duration that follows the speed setting
+    # the release runs on a duration that follows the speed setting
     sleep "$(awk "BEGIN { print 0.6 * ($SPEED > 250 ? $SPEED : 250) / 250 }")"
-    read -r after _ < <(ask pressAt "$2" "$3" "${5:-main}")
     check "press $1 keeps its scale" "$(python3 -I -c 'import sys; print(int(float(sys.argv[1]) > 0.999))' "$scale")" "scale $scale while held"
-    if [ "$SPEED" = 0 ]; then
-        # speed 0 turns the draw-in off
-        check "press $1 stays put" "$(python3 -I -c 'import sys; print(int(float(sys.argv[1]) == 0))' "$inset")" "inset $inset while held"
-    else
+    if [ "$SPEED" != 0 ]; then
         case $1 in
-        button | icon | dialog)
+        button | icon | dialog | row)
             check "press $1 morphs its corners" "$(python3 -I -c 'import sys; print(int(abs(float(sys.argv[1]) - float(sys.argv[2])) > 0.5))' "$radius" "$rest_radius")" "radius $radius held, $rest_radius at rest"
             ;;
-        fab | rail | search)
-            # a FAB or navigation entry keeps its shape; the state layer shows the press
-            check "press $1 keeps its shape" "$(python3 -I -c 'import sys; print(int(float(sys.argv[1]) == 0))' "$inset")" "inset $inset while held"
-            ;;
         *)
-            check "press $1 draws in" "$(python3 -I -c 'import sys; print(int(float(sys.argv[1]) > 0.5))' "$inset")" "inset $inset while held"
+            check "press $1 keeps its shape" "$(python3 -I -c 'import sys; print(int(float(sys.argv[1]) == float(sys.argv[2])))' "$radius" "$rest_radius")" "radius $radius held, $rest_radius at rest"
             ;;
         esac
     fi
-    check "press $1 springs back" "$(python3 -I -c 'import sys; print(int(float(sys.argv[1]) == 0))' "$after")" "inset $after after release"
     check "press $1 acts" "$(truth eval "$4")" "$4"
     park
     sleep 0.3

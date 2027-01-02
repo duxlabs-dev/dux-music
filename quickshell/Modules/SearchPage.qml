@@ -845,13 +845,11 @@ Item {
         onClicked: root.openTop()
 
         StateLayer {
-            anchors.margins: feedback.inset
             control: topCard
             stateColor: Theme.onSurface
         }
 
         DPressFeedback {
-            id: feedback
             control: topCard
         }
 

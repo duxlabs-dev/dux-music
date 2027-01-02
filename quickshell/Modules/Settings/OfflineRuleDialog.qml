@@ -150,10 +150,9 @@ WindowDialog {
         id: field
         visible: root.limited
         width: parent.width
-        outlined: true
         labelText: root.bySize ? I18n.tr("Size in GB", "offline rule limit field") : I18n.tr("Number of tracks", "offline rule limit field")
         isError: root.limitBlocker !== ""
-        supportingText: root.limitBlocker
+        errorText: root.limitBlocker
         onAccepted: root.save()
     }
 

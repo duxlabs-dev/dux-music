@@ -338,7 +338,6 @@ WindowDialog {
             anchors.left: parent.left
             anchors.right: browseFolder.left
             anchors.rightMargin: Theme.spacingM
-            outlined: true
             labelText: I18n.tr("Folder", "library dialog folder field")
             placeholderText: I18n.tr("~/Music", "example folder path in the library dialog")
             leftIconName: "create_new_folder"
@@ -443,7 +442,6 @@ WindowDialog {
         width: parent.width
         visible: root.step === "folder" || root.step === "server" && !signIn.atAddress
         enabled: !signIn.quickBusy
-        outlined: true
         labelText: I18n.tr("Name (optional)", "library dialog field")
         placeholderText: root.step === "server" ? I18n.tr("Uses the server address", "library dialog name placeholder for a server") : I18n.tr("Uses the folder name", "library dialog name placeholder for a local library")
         onTextChanged: root.refusal = ""

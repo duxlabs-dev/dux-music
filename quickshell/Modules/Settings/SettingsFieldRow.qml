@@ -13,7 +13,6 @@ SettingsRow {
     body: DTextField {
         id: input
         width: parent.width
-        outlined: true
         onAccepted: root.accepted()
     }
 }

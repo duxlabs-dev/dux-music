@@ -77,7 +77,6 @@ SettingsGroup {
 
                 DTextField {
                     width: Math.min(parent.width, SettingsMetrics.fieldWidth)
-                    outlined: true
                     labelText: I18n.tr("Hex color", "appearance seed color field")
                     text: SettingsData.seedColor
                     leftIconName: "palette"

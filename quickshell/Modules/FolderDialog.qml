@@ -91,7 +91,6 @@ WindowDialog {
     DTextField {
         id: field
         width: parent.width
-        outlined: true
         labelText: I18n.tr("New folder", "field for the name of a new folder")
         maximumLength: 60
         onAccepted: root.create()

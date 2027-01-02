@@ -215,7 +215,6 @@ WindowDialog {
         id: folderField
         width: parent.width
         visible: !FilesService.sandboxed
-        outlined: true
         labelText: I18n.tr("Folder", "library dialog folder field")
         placeholderText: I18n.tr("~/Music", "example folder path in the library dialog")
         leftIconName: "create_new_folder"

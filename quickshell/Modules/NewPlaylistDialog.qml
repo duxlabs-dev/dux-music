@@ -56,7 +56,6 @@ WindowDialog {
     DTextField {
         id: nameField
         width: parent.width
-        outlined: true
         labelText: I18n.tr("Name", "a name: field label, sort key")
         onAccepted: root.create()
     }

@@ -88,7 +88,6 @@ T.Control {
 
     Rectangle {
         anchors.fill: parent
-        anchors.margins: feedback.inset
         color: root.highlighted ? Theme.blend(root.rowColor, Theme.primary, SettingsMetrics.highlightBlend) : root.rowColor
         topLeftRadius: root.topRadius
         topRightRadius: root.topRadius
@@ -107,7 +106,6 @@ T.Control {
 
     Rectangle {
         anchors.fill: parent
-        anchors.margins: feedback.inset
         visible: root.clickable
         color: Theme.surfaceText
         opacity: !root.enabled ? 0 : (clickControl.down ? Theme.stateLayerPressed : (clickControl.hovered ? Theme.stateLayerHover : 0))
@@ -127,14 +125,12 @@ T.Control {
     }
 
     DPressFeedback {
-        id: feedback
         control: root
         rippleColor: Theme.surfaceText
     }
 
     DRipple {
         id: ripple
-        anchors.margins: feedback.inset
         visible: root.clickable
         rippleColor: Theme.surfaceText
         topLeftRadius: root.topRadius
